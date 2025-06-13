@@ -8,35 +8,38 @@ from textual.reactive import var
 from textual import on
 from textual.containers import VerticalGroup
 
+welcome_text = "Welcome to ROBCO Industries (TM) Termlink"
+ternimal_name = "RB-2851: Robot Storage Control Terminal"
+body = [
+    """Standardized Turret Control Firmware v8.13
+STATUS: ERROR, All Clear
+ADMIN: Turret Defence System
+UNITS CONNECTED:1
+                     
+Please exercise caution around turret. Users should always assume that turrets are loaded and capable of live-fire.
+Please choose an option:
+"""
+]
+
+
+class MenuItem:
+    text: var[str] = var("")
+    response: var[str] = var("")  # Shown in Prompt
+
+    # eg. Display Text, there is also a submenu terminal type, which appears to load another terminal entry as a child
+    item_type: var[str] = var("")
+
+    # if type is 'display text'
+    display_text: var[str] = var("")
+
 
 class MainContent(Widget):
-    def on_mount(self):
-        self.styles.background = "black 0%"
-        self.styles.max_width = 50
-        self.styles.max_height = 21
-        self.styles.margin = [1, 4]
-
     def compose(self):
         yield VerticalGroup()
 
 
 class MyOptionList(OptionList):
-    DEFAULT_CSS = """
-    MyOptionList > .option-list--option-highlighted {
-      color: black;
-      background: white;
-    }
-    MyOptionList:focus > .option-list--option-highlighted {
-      color: black;
-      background: white;
-    }
-    """
-
     def on_mount(self) -> None:
-        self.styles.border = "none"
-        self.styles.background = "black 0%"
-        self.styles.padding = 0
-
         options = [self._make_entry_content(i) for i in self.options]
         self.clear_options()
         self.add_options(options)
@@ -47,7 +50,7 @@ class MyOptionList(OptionList):
         return Content.from_markup(f"\[{opt.prompt}]")
 
 
-class MyStatic(Static):
+class Prompt(Static):
     index: var[int] = var(0)
 
     def on_mount(self):
@@ -59,6 +62,7 @@ class MyStatic(Static):
 
 
 class MyApp(App):
+    CSS_PATH = "main.tcss"
     BINDINGS = [Binding("q", "quit", "Quit", show=False, priority=True)]
 
     async def on_mount(self) -> None:
@@ -66,28 +70,19 @@ class MyApp(App):
 
     def compose(self) -> ComposeResult:
         yield MainContent(
-            Static(
-                """Welcome to ROBCO Industries (TM) Termlink
-RB-2851: Robot Storage Control Terminal
-                     
-Standardized Turret Control Firmware v8.13
-STATUS: ERROR, All Clear
-ADMIN: Turret Defence System
-UNITS CONNECTED:1
-                     
-Please exercise caution around turret. Users should always assume that turrets are loaded and capable of live-fire.
-"""
-            ),
-            Static("Please choose an option:"),
+            Static(welcome_text),
+            Static(ternimal_name),
+            Static(""),
+            Static(body[0]),
             MyOptionList(
                 "Deactivate", "About your Defense System", "System Diagnostics"
             ),
-            MyStatic(),
+            Prompt(),
         )
 
     @on(MyOptionList.OptionHighlighted)
     def update_label(self, event: MyOptionList.OptionHighlighted) -> None:
-        self.query_one(MyStatic).index = event.option_index
+        self.query_one(Prompt).index = event.option_index
 
 
 if __name__ == "__main__":
