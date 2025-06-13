@@ -1,0 +1,22 @@
+MyOptionList {
+  border: none;
+  background: black 0%;
+  padding: 0;
+}
+
+MyOptionList > .option-list--option-highlighted {
+  color: black;
+  background: white;
+}
+
+MyOptionList:focus > .option-list--option-highlighted {
+  color: black;
+  background: white;
+}
+
+MainContent {
+  background: black 0%;
+  max_width: 50;
+  max_height: 21;
+  margin: 1 4;
+}
