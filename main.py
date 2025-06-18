@@ -59,11 +59,16 @@ class MyApp(App):
                     MenuItem("About your Defense System", "egg"),
                     MenuItem("System Diagnostics", "egg"),
                 )
-            yield Prompt()
+            yield Prompt(id="prompt")
 
     def action_stop_typer(self) -> None:
         """Find a running typer instance and stop it from typing"""
         self.query_one("#typer", Typer).action_stop()
+
+    def watch_ready(self) -> None:
+        for prompt in self.query(Prompt):
+            prompt.flashing = self.ready
+            prompt.refresh()
 
     @on(Typer.Done)
     def update_ready(self):
@@ -73,7 +78,8 @@ class MyApp(App):
     @on(OptionsMenu.MenuItemSelected)
     def update_label(self, event: OptionsMenu.MenuItemSelected) -> None:
         """If there's a menu and an item is selected, choose how to react"""
-        self.query_one(Prompt).text = event.item.response
+        for prompt in self.query(Prompt):
+            prompt.text = event.item.response
 
 
 if __name__ == "__main__":

@@ -34,7 +34,8 @@ class Typer(Static):
 
     def action_stop(self) -> None:
         self.update(self.full_content)  # Make sure all content is rendered
-        self.update_timer.stop()  # Stop the timer from running updates
+        if hasattr(self, "update_timer"):
+            self.update_timer.stop()  # Stop the timer from running updates
         self.post_message(self.Done())  # Send a message to say we're done
 
     def update_text(self) -> None:
