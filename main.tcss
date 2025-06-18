@@ -1,15 +1,15 @@
-MyOptionList {
+OptionsMenu {
   border: none;
   background: black 0%;
   padding: 0;
 }
 
-MyOptionList > .option-list--option-highlighted {
+OptionsMenu > .option-list--option-highlighted {
   color: black;
   background: white;
 }
 
-MyOptionList:focus > .option-list--option-highlighted {
+OptionsMenu:focus > .option-list--option-highlighted {
   color: black;
   background: white;
 }
