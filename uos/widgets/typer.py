@@ -38,6 +38,10 @@ class Typer(Static):
             self.update_timer.stop()  # Stop the timer from running updates
         self.post_message(self.Done())  # Send a message to say we're done
 
+    def action_restart(self) -> None:
+        self.update("")
+        self.on_mount()
+
     def update_text(self) -> None:
         if len(self._content) >= len(self.full_content):
             self.action_stop()

@@ -2,30 +2,18 @@ from textual.content import Content
 from textual.message import Message
 from textual.widget import Widget
 from textual.widgets import OptionList
-from textual.widgets.option_list import Option
 
 
 class MenuItem(Widget):
     text: str
     response: str  # Shown in Prompt
+    action: str
 
-    # eg. Display Text, there is also a submenu terminal type, which appears to load another terminal entry as a child
-    item_type: str
-
-    # if type is 'display text'
-    display_text: str
-
-    def __init__(
-        self,
-        text: str,
-        response: str = "",
-        item_type: str = "",
-        display_text: str = None,
-    ):
+    def __init__(self, text: str, response: str = "", action: str = None):
         self.text = text
         self.response = response
-        self.item_type = item_type
-        self.display_text = display_text
+        self.action = action
+
         super().__init__()
 
 
