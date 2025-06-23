@@ -14,7 +14,7 @@ class Typer(Static):
     def __init__(
         self,
         content: VisualType,
-        delay: float = 0.02,
+        delay: float = 0.05,
         immediate: bool = False,
         id: str | None = None,
     ) -> None:
