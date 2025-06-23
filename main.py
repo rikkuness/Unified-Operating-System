@@ -2,9 +2,7 @@
 # requires-python = ">=3.13"
 # dependencies = [
 #     "textual",
-#     "pydub",
-#     "audioop-lts",
-#     "simpleaudio",
+#     "sounddevice",
 # ]
 # ///
 
