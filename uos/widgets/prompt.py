@@ -9,7 +9,7 @@ class Prompt(Static):
     # TODO: the reactivity of 'flashing' does not appear to work at all
 
     def on_mount(self):
-        self.cursor_interval = self.set_interval(0.5, self.flash)
+        self.cursor_interval = self.set_interval(0.25, self.flash)
 
     def flash(self):
         self.cursor = not self.cursor
