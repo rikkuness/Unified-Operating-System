@@ -1,0 +1,30 @@
+[screens]
+[screens.main]
+welcome = "Welcome to ROBCO Industries (TM) Termlink"
+name = "RB-2851: Robot Storage Control Terminal"
+text = """
+Standardized Turret Control Firmware v8.13
+STATUS: ERROR, All Clear
+ADMIN: Turret Defence System
+UNITS CONNECTED:1
+
+Please exercise caution around turret. Users should always assume that turrets are loaded and capable of live-fire.
+Please choose an option:
+"""
+
+[[screens.main.menu]]
+label = "Blah"
+response = "Nice blah"
+action = "push_screen('egg')"
+
+[[screens.main.menu]]
+label = "Cool"
+response = "Nice and cool"
+action = "push_screen('egg')"
+
+[screens.egg]
+text = "This is just the egg screen"
+[[screens.egg.menu]]
+label = "Back"
+action  = "pop_screen()"
+response = "Ok"
