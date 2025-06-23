@@ -1,12 +1,19 @@
 # Unified Operating System (UOS)
 
-## Installation
+## Prerequisites
 
 ```sh
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python main.py
+sudo apt-get install libasound2-dev
+```
+
+### Install uv
+
+https://github.com/astral-sh/uv?tab=readme-ov-file#installation
+
+## Running
+
+```sh
+uv run main.py
 ```
 
 ## Configuration
