@@ -35,6 +35,14 @@ class OptionsMenu(OptionList):
             self.item = item
             super().__init__()
 
+    def action_cursor_up(self):
+        # TODO: Play select sound
+        pass
+
+    def action_cursor_down(self):
+        # TODO: Play select sound
+        pass
+
     def action_select(self):
         if self.highlighted:
             option = self.menu_options[self.highlighted]
